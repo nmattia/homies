@@ -17,9 +17,6 @@
   inputs.vim-nix.url = github:LnL7/vim-nix;
   inputs.vim-nix.flake = false;
 
-  inputs.kitty-icon.url = github:k0nserv/kitty-icon;
-  inputs.kitty-icon.flake = false;
-
   inputs.vim-glsl.url = github:tikhomirov/vim-glsl;
   inputs.vim-glsl.flake = false;
 
@@ -34,9 +31,6 @@
 
   inputs.vim-surround.url = github:tpope/vim-surround;
   inputs.vim-surround.flake = false;
-
-  inputs.multicursor-nvim.url = github:jake-stewart/multicursor.nvim;
-  inputs.multicursor-nvim.flake = false;
 
   inputs.openingh.url = github:Almo7aya/openingh.nvim;
   inputs.openingh.flake = false;

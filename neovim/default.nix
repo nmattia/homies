@@ -5,7 +5,6 @@ let
       fugitive
       bufdelete-nvim
       bufferline-nvim
-      multicursor-nvim
       nvim-tree
       nvim-web-devicons
       openingh

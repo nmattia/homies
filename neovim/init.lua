@@ -163,21 +163,12 @@ vim.api.nvim_create_autocmd('TermClose', {
     command = "if !v:event.status | exe 'bdelete! '..expand('<abuf>') | endif"
 })
 
--- Multi-cursor edit (enabled only in normal mode to avoid clash with
--- <C-S> in visual mode)
-local mc = require("multicursor-nvim")
-mc.setup()
--- Add a cursor and jump to the next word under cursor.
-vim.keymap.set({'n'}, '<C-N>', function() mc.addCursor("*") end)
--- Skip word under cursor
-vim.keymap.set({'n'}, '<C-S>', function() mc.skipCursor("*") end)
-
--- Clear all cursors
+--- Clear all cursors
 vim.keymap.set({'n', 'v'}, '<C-\\>', function()
-    if mc.hasCursors() then
-        mc.clearCursors()
-    end
+    local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
 end)
+
 
 -- Set up bufferline: https://github.com/akinsho/bufferline.nvim?tab=readme-ov-file#usage
 require("bufferline").setup{}
